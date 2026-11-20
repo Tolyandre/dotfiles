@@ -49,6 +49,41 @@
     '';
   };
 
+  # VMs attached to NAT networking use libvirt's built-in "default" network
+  # (virbr0, 192.168.122.0/24). libvirt never starts a network unless its
+  # autostart flag is set, and virt-manager defines it without the flag, so VM
+  # startup fails with "network 'default' is not active" until it is started
+  # by hand. Ensure it is defined, autostarted, and active on every boot.
+  systemd.services.libvirt-default-network = {
+    description = "Define and start the libvirt default NAT network";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "libvirtd.service" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+            if ! ${pkgs.libvirt}/bin/virsh net-info default > /dev/null 2>&1; then
+              cat > /run/libvirt-default-network.xml <<'EOF'
+      <network>
+        <name>default</name>
+        <forward mode='nat'/>
+        <bridge name='virbr0' stp='on' delay='0'/>
+        <ip address='192.168.122.1' netmask='255.255.255.0'>
+          <dhcp>
+            <range start='192.168.122.2' end='192.168.122.254'/>
+          </dhcp>
+        </ip>
+      </network>
+      EOF
+              ${pkgs.libvirt}/bin/virsh net-define /run/libvirt-default-network.xml
+            fi
+            ${pkgs.libvirt}/bin/virsh net-autostart default 2>/dev/null || true
+            # already-active on reboots (autostart); not an error
+            ${pkgs.libvirt}/bin/virsh net-start default 2>/dev/null || true
+    '';
+  };
+
   # Register /mnt/data/vms as a libvirt storage pool named "vms" so it shows up
   # in virt-manager's disk dialog. The built-in "default" pool is left in
   # place; pick `vms` as the storage pool when creating VM disks.
