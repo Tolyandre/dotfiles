@@ -198,6 +198,7 @@
       jami
       jq
       kdePackages.filelight
+      kdePackages.krdc
       kdePackages.partitionmanager
       libreoffice
       # lmstudio
