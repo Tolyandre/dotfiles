@@ -5,9 +5,11 @@
   ...
 }:
 let
-  # Read-only, crash-consistent snapshot of the VM images subvolume, recreated
-  # by preStart before each restic run. restic reads from it, so a running VM
-  # cannot produce a torn image; the copy on the seagate is the real backup.
+  # Read-only snapshot of the VM images subvolume, recreated by preStart
+  # before each restic run. Running guests are fsfreeze-frozen via the QEMU
+  # guest agent during the snapshot (application-consistent; crash-consistent
+  # fallback when an agent is unreachable), so restic never sees a torn
+  # image; the copy on the seagate is the real backup.
   # The latest snapshot also stays around between runs as a same-disk
   # point-in-time rollback (delete a VM by accident -> restore from
   # /mnt/data/.snapshots/vms-current without touching the seagate).
@@ -27,7 +29,7 @@ let
 in
 {
   # VM images live on btrfs (see vm.nix), so each nightly backup is:
-  #   btrfs snapshot (instant, crash-consistent) -> restic -> USB HDD.
+  #   fsfreeze guests -> btrfs snapshot (instant) -> thaw -> restic -> USB HDD.
   # The seagate is ext4; restic adds block-level incrementals, checksums and
   # retention on top of it. Only VM storage is covered here; the rsnapshot
   # backup in backup.nix keeps running for everything else and can be migrated
@@ -50,7 +52,55 @@ in
       # both no-ops on the very first run.
       ${btrfs} property set ${snapshot} ro false 2>/dev/null || true
       ${btrfs} subvolume delete ${snapshot} 2>/dev/null || true
+
+      # Freeze/thaw running guests via the QEMU guest agent so the snapshot
+      # is application-consistent (NTFS flushed and quiesced) instead of
+      # crash-consistent. Guests without a reachable agent (powered off, no
+      # agent channel) are snapshotted crash-consistent as before.
+      VIRSH="${pkgs.libvirt}/bin/virsh --connect qemu:///system"
+      thaw_all() {
+        # Idempotent and status-driven: only thaws guests whose agent
+        # reports "frozen". Covers guests frozen by this run AND by any
+        # previously aborted run (self-heals on the next nightly pass).
+        for dom in $($VIRSH list --state-running --name 2>/dev/null | grep -v '^$'); do
+          st=$($VIRSH qemu-agent-command --timeout 10 "$dom" \
+            '{"execute":"guest-fsfreeze-status"}' 2>/dev/null || true)
+          case "$st" in
+            *'"frozen"'*)
+              for i in 1 2 3 4 5; do
+                if $VIRSH qemu-agent-command --timeout 10 "$dom" \
+                     '{"execute":"guest-fsfreeze-thaw"}' >/dev/null 2>&1; then
+                  break
+                fi
+                sleep 2
+              done
+              st=$($VIRSH qemu-agent-command --timeout 10 "$dom" \
+                '{"execute":"guest-fsfreeze-status"}' 2>/dev/null || true)
+              case "$st" in
+                *'"frozen"'*)
+                  echo "WARNING: $dom still FROZEN - guest writes stall until thawed" >&2 ;;
+              esac
+              ;;
+          esac
+        done
+      }
+      # Even if anything below aborts, never leave a guest frozen.
+      trap thaw_all EXIT
+
+      # Windows fsfreeze flushes volumes before answering, so the reply can
+      # legitimately exceed 10 s even though the guest is only frozen for
+      # the sub-second snapshot below. Hence the generous freeze timeout -
+      # and why thaw never trusts the freeze call's exit status, only the
+      # on-guest "frozen" state.
+      for dom in $($VIRSH list --state-running --name 2>/dev/null | grep -v '^$'); do
+        if ! $VIRSH qemu-agent-command --timeout 60 "$dom" \
+             '{"execute":"guest-fsfreeze-freeze"}' >/dev/null 2>&1; then
+          echo "fsfreeze unavailable for $dom: crash-consistent snapshot" >&2
+        fi
+      done
+
       ${btrfs} subvolume snapshot -r /mnt/data/vms ${snapshot}
+      thaw_all
 
       # Keep the repo root-only regardless of the seagate's default perms.
       mkdir -p ${repo}
