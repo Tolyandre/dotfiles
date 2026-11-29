@@ -223,11 +223,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1795685386,
-        "narHash": "sha256-yumQvPaM+O2HATOP+tPvw1wGG70X3VpGtd8aooHrafk=",
+        "lastModified": 1795789341,
+        "narHash": "sha256-0Tbi1FDxXiOOG7Ve4NNVU1UZwodknzFSSjDm/QXMTuY=",
         "ref": "refs/heads/main",
-        "rev": "04be1bc06ba9fb3a7326679b0036bb65daaeda85",
-        "revCount": 76923,
+        "rev": "55eb2e5859c6b9855002d00d944f6479f083dc82",
+        "revCount": 77302,
         "type": "git",
         "url": "https://github.com/NousResearch/hermes-agent"
       },
@@ -285,11 +285,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1795663188,
-        "narHash": "sha256-j1S8p6N1lAu0Ab4csCu3JmSDS1xzPc5nlUqFUcjMNBg=",
+        "lastModified": 1795789168,
+        "narHash": "sha256-Kt9dDCzM2yOXIRfoEkqvX0RwYjyXxg+PByVGMAeVuf4=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "a8e2ca87ef6a622821d175555d320e196cac2d34",
+        "rev": "f1c6a942d036faef91d9e5fc339eb4d087de2561",
         "type": "github"
       },
       "original": {
