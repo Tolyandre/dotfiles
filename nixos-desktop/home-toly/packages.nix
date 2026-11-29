@@ -12,6 +12,7 @@
     pkgs.gh
     pkgs.httpie
     # pkgs.jetbrains.idea
+    pkgs.llm-agents.kimi-code
     pkgs.llm-agents.zcode
   ];
 

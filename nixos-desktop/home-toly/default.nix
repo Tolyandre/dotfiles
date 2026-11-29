@@ -17,6 +17,11 @@
   # home.packages (например jetbrains.idea).
   nixpkgs.config.allowUnfree = true;
 
+  # kimi-code (llm-agents.nix) собирается pnpm_10, который nixpkgs помечает
+  # insecure (список CVE). pnpm используется только на этапе сборки
+  # хэш-зафиксированных исходников и не попадает в runtime-closure kimi.
+  nixpkgs.config.permittedInsecurePackages = [ "pnpm-10.34.0" ];
+
   # Пакеты llm-agents.nix (zcode и др.) собираются против ЭТОГО же nixpkgs
   # (overlays.shared-nixpkgs), а не против собственного пина numtide —
   # библиотечные зависимости (gtk3, nss, ...) шарятся с системой и не тянут
