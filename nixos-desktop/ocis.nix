@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 {
   environment.systemPackages = [
-    pkgs.ocis
+    config.services.ocis.package
     pkgs.owncloud-client
   ];
 

@@ -35,11 +35,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795991182,
-        "narHash": "sha256-MQlYakVTFzoFrXRH8LdGv1+ThHrcRF0otZdA8d33U8s=",
+        "lastModified": 1796477891,
+        "narHash": "sha256-MEJHiM8ruIXbPkR4knNHhYp5yLlOir1WjZJylRwXedQ=",
         "owner": "tolyandre",
         "repo": "elo",
-        "rev": "ba0417252df2e6590e6343c288b8fc318b22bd0e",
+        "rev": "c8a69a5186676d94def19d36a7590b3487644f37",
         "type": "github"
       },
       "original": {
@@ -308,6 +308,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-popcorntime": {
+      "locked": {
+        "lastModified": 1788391098,
+        "narHash": "sha256-H+DhvMwn89fwr1Fo/y/wjkzs3UG0co/pAzd0TyxtGJA=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "42c32c95bf7aba84e28626448999fabe0dd18b44",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "42c32c95bf7aba84e28626448999fabe0dd18b44",
+        "type": "github"
+      }
+    },
     "nixpkgs-unstable": {
       "locked": {
         "lastModified": 1796087880,
@@ -476,6 +492,7 @@
         "home-manager": "home-manager_2",
         "llm-agents": "llm-agents",
         "nixpkgs": "nixpkgs_6",
+        "nixpkgs-popcorntime": "nixpkgs-popcorntime",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "secrets": "secrets",
         "sops-nix": "sops-nix"

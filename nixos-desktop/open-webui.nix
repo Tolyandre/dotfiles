@@ -13,7 +13,7 @@
       OLLAMA_HOST = "localhost:11434";
       ROCR_VISIBLE_DEVICES = "0"; # use discrete GPU instead of integrated
     };
-    models = "/mnt/data/ollama_models";
+    modelsDir = "/mnt/data/ollama_models";
   };
 
   systemd.services.ollama.serviceConfig = {

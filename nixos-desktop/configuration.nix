@@ -6,6 +6,7 @@
   config,
   pkgs,
   unstable,
+  popcorntime,
   secrets,
   llm-agents,
   ...
@@ -216,7 +217,6 @@
       pciutils
       pnpm
       podman
-      popcorntime
       qbittorrent
       qdirstat
       qwen-code
@@ -226,6 +226,7 @@
       wineWow64Packages.stable
     ]
     ++ [
+      popcorntime
       unstable.vscode.fhs
       unstable.claude-code
       unstable.telegram-desktop

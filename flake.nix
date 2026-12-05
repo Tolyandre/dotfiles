@@ -4,6 +4,9 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Last revision with popcorntime 0.5.1, isolated so no other package is
+    # downgraded. Its Electron 6 exception is scoped to this package set.
+    nixpkgs-popcorntime.url = "github:NixOS/nixpkgs/42c32c95bf7aba84e28626448999fabe0dd18b44";
     # git+https instead of `github:` so the source is fetched via the git
     # protocol: `github:` downloads a tarball through codeload.github.com,
     # where Nix cannot send the access token on redirect and shared VPN
@@ -27,6 +30,7 @@
       self,
       nixpkgs,
       nixpkgs-unstable,
+      nixpkgs-popcorntime,
       home-manager,
       flake-utils,
       sops-nix,
@@ -99,6 +103,11 @@
               config.allowUnfree = true;
               overlays = [ fhsContainerHostOverlay ];
             };
+            popcorntime =
+              (import nixpkgs-popcorntime {
+                localSystem = system;
+                config.permittedInsecurePackages = [ "popcorntime-0.5.1" ];
+              }).popcorntime;
           };
         };
       };
