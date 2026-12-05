@@ -335,11 +335,10 @@
   boot.loader.grub.configurationLimit = 10;
 
   # Cap the systemd journal so it can't grow unbounded (was ~3.9G before).
-  services.journald.extraConfig = ''
-    SystemMaxUse=500M
-    # Unquoted: journald rejects quoted time values ("Invalid argument").
-    MaxRetentionSec=1month
-  '';
+  services.journald.settings.Journal = {
+    SystemMaxUse = "500M";
+    MaxRetentionSec = "1month";
+  };
 
   # nh provides `nh os switch` and `nh clean`. We keep `nix.gc` (above) as the
   # automatic garbage collector and leave nh.clean disabled: NixOS warns that

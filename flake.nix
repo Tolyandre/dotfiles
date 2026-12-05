@@ -2,14 +2,14 @@
   description = "Flake for NixOS + home-manager from this repo";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     # git+https instead of `github:` so the source is fetched via the git
     # protocol: `github:` downloads a tarball through codeload.github.com,
     # where Nix cannot send the access token on redirect and shared VPN
     # exit IPs get 429ed.
     hermes-agent.url = "git+https://github.com/NousResearch/hermes-agent";
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     flake-utils.url = "github:numtide/flake-utils";
     sops-nix.url = "github:Mic92/sops-nix";
     secrets.url = "git+ssh://git@github.com/Tolyandre/dotfiles-secrets.git";
