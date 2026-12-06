@@ -29,6 +29,7 @@
     ./guacamole.nix
     ./hermes.nix
     ./immich.nix
+    ./mission-center.nix
     ./navidrome.nix
     ./networking.nix
     ./nix-ld.nix
@@ -200,7 +201,6 @@
       # lmstudio
       lsof
       mc
-      mission-center
       mpv
       fastfetch
       nil
