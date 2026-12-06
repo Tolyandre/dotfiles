@@ -11,29 +11,47 @@ in
     enable = true;
   };
 
-  # After a glibc upgrade the OS collation version (e.g. 2.42) no longer matches
-  # the version recorded when the cluster's databases were created (e.g. 2.40).
-  # PostgreSQL then refuses `CREATE DATABASE` (which clones template1), which
-  # breaks `postgresql-setup.service` whenever a NEW database is provisioned
-  # (e.g. adding the elo stage instance). Refresh the *template* databases'
-  # recorded collation version before setup runs so new-database creation keeps
-  # working. This is idempotent (a no-op once versions already match) and only
-  # touches the empty system/template databases — data-bearing databases must be
-  # REINDEXed before refreshing and are intentionally left out here.
+  # After a glibc upgrade the OS collation version (e.g. 2.44) can differ from
+  # the version recorded when the cluster's databases were created (e.g. 2.42).
+  # Changed collation ordering can invalidate indexes, so every mismatched
+  # database must be REINDEXed before its recorded version is refreshed.
+  # Refreshing alone would only suppress the warning. Healthy databases and
+  # template0 (which disallows connections) are skipped, making normal runs a
+  # no-op. Run before setup so provisioning new databases keeps working.
   systemd.services.postgresql-refresh-collation = {
-    description = "Refresh template/system DB collation versions";
+    description = "Repair database collation versions after libc upgrades";
     after = [ "postgresql.service" ];
     before = [ "postgresql-setup.service" ];
     requiredBy = [ "postgresql-setup.service" ];
     serviceConfig = {
       Type = "oneshot";
       User = "postgres";
-      ExecStart = ''
-        ${config.services.postgresql.package}/bin/psql -v ON_ERROR_STOP=1 -d postgres \
-          -c "ALTER DATABASE template1 REFRESH COLLATION VERSION;" \
-          -c "ALTER DATABASE postgres REFRESH COLLATION VERSION;"
-      '';
     };
+    path = [ config.services.postgresql.package ];
+    script = ''
+      set -euo pipefail
+
+      dbs="$(psql -X -At -d postgres -c "
+        SELECT datname
+        FROM pg_database
+        WHERE datallowconn
+          AND datcollversion IS DISTINCT FROM pg_database_collation_actual_version(oid)
+        ORDER BY datname;
+      ")"
+
+      if [ -z "$dbs" ]; then
+        echo "All database collation versions are up to date"
+        exit 0
+      fi
+
+      while IFS= read -r db; do
+        echo "Reindexing database and refreshing collation version: $db"
+        printf '%s\n' \
+          'REINDEX DATABASE :"db";' \
+          'ALTER DATABASE :"db" REFRESH COLLATION VERSION;' |
+          psql -X -v ON_ERROR_STOP=1 -d "$db" -v db="$db"
+      done <<< "$dbs"
+    '';
   };
 
   /*
