@@ -54,11 +54,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1794833121,
-        "narHash": "sha256-CxZjbBf1v/4VvAIuRt0qp+vc5UrC/mJVSJBGHSLcXyE=",
+        "lastModified": 1796477891,
+        "narHash": "sha256-MEJHiM8ruIXbPkR4knNHhYp5yLlOir1WjZJylRwXedQ=",
         "owner": "tolyandre",
         "repo": "elo",
-        "rev": "c3efdb288db3182148259963335283c489f10a93",
+        "rev": "c8a69a5186676d94def19d36a7590b3487644f37",
         "type": "github"
       },
       "original": {
@@ -218,11 +218,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1796552653,
-        "narHash": "sha256-F1MPt4Wuci+pRilJ9NzeMCgHYJsE/hQprmOURc4r1Jw=",
+        "lastModified": 1796659841,
+        "narHash": "sha256-mvY8oj6hTTHKnRF2zFSeVa0P81QaF4pGB/LlqaZPPy4=",
         "ref": "refs/heads/main",
-        "rev": "a58c96e7a24e5a5ef385c6d02932b6885c81e13d",
-        "revCount": 83099,
+        "rev": "21ff16e545f06f213781adcb1b11ef8931af3e4e",
+        "revCount": 83782,
         "type": "git",
         "url": "https://github.com/NousResearch/hermes-agent"
       },
@@ -279,11 +279,11 @@
         "systems": "systems_4"
       },
       "locked": {
-        "lastModified": 1796539101,
-        "narHash": "sha256-GdbvJgIiMohnFfsPAjgdZemY50qJgypTSupd6pDVfns=",
+        "lastModified": 1796632994,
+        "narHash": "sha256-QD2pliGxqkxR3tnsKUY8uxaz2tU99DJZ9oBnXbijzFw=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "08b7e31f36a9e1edbbe03075e53bf384193cb41d",
+        "rev": "461dff56ddbc1b0bce660a80638014beabf05722",
         "type": "github"
       },
       "original": {
@@ -518,11 +518,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1796303628,
-        "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
+        "lastModified": 1796436265,
+        "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
         "owner": "Mic92",
         "repo": "sops-nix",
-        "rev": "d797e27c9d03344ffafabb8552549441517b04df",
+        "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
         "type": "github"
       },
       "original": {
