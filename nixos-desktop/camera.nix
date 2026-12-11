@@ -1,3 +1,8 @@
+{}
+/* 
+  # OBS Studio with Virtual Camera and DroidCam support (mobile phone camera as webcam)
+  # Disabled because I don't use OBS Studio anymore, and I bough regular webcam.
+
 { config, pkgs, ... }:
 {
   programs.obs-studio = {
@@ -37,3 +42,4 @@
     v4l-utils
   ];
 }
+*/
