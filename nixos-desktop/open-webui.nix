@@ -71,5 +71,5 @@
     };
   };
 
-  environment.systemPackages = with pkgs; [ oterm ];
+  # environment.systemPackages = with pkgs; [ oterm ];
 }
