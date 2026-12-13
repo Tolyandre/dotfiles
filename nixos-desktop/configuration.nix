@@ -229,6 +229,7 @@
       popcorntime
       unstable.vscode.fhs
       unstable.claude-code
+      unstable.irori
       unstable.telegram-desktop
     ];
 
