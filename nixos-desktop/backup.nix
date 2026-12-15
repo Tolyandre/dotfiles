@@ -30,6 +30,8 @@
 
       backup	/home/game/.wine/drive_c/users/	game/
       backup	/home/game/.local/share/lutris	game/
+      backup	/home/game/ludusavi-backup	game/
+      backup	/home/game/.local/share/irori/backups	game/irori-backup
 
       backup	/mnt/data/immich/backups	immich/
       backup	/mnt/data/immich/library	immich/
