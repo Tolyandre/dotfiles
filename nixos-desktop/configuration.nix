@@ -230,6 +230,7 @@
       unstable.vscode.fhs
       unstable.claude-code
       unstable.irori
+      unstable.mangohud # for irori
       unstable.telegram-desktop
     ];
 
