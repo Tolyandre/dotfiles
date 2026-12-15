@@ -47,6 +47,7 @@
     package = elo-stage.packages.${pkgs.stdenv.hostPlatform.system}.frontend;
     basePath = "/elo-stage";
     apiBaseUrl = "https://toly.is-cool.dev/elo-web-service-stage";
+    deploymentNamespace = "elo-stage";
     banner = "Тестовый сервер";
     revision = elo-stage.shortRev or "stage";
   };
