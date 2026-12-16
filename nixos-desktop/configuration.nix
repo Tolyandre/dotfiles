@@ -418,7 +418,6 @@
     options = [
       "rw"
       "exec"
-      "user"
     ];
   };
 
