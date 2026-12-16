@@ -8,6 +8,7 @@
     ./dosbox.nix
     ./firefox-russian-cert.nix
     ./git.nix
+    ./nix-gc.nix
     ./packages.nix
     ./podman.nix
   ];
