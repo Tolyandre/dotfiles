@@ -1,20 +1,15 @@
-{ unstable, ... }:
+{ ... }:
 {
-  # nixos-26.11's OpenEXR 3.5.4 requires Python build tools newer than the
-  # versions in that package set. Build the compatible 3.5.2 source from the
-  # existing unstable input until the stable package is fixed.
+  # OpenEXR is only a test dependency of pillow-jxl-plugin. Its 26.11 build
+  # requires newer Python build tools, so skip these tests until it is fixed.
   # https://github.com/NixOS/nixpkgs/issues/599382
   nixpkgs.overlays = [
     (_: prev: {
       pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
         (_: python-prev: {
-          openexr = python-prev.openexr.overridePythonAttrs (old: {
-            inherit (unstable.python3Packages.openexr) version src;
-            postPatch = old.postPatch + ''
-              substituteInPlace pyproject.toml \
-                --replace-fail "cmake.targets" "build.targets"
-            '';
-          });
+          pillow-jxl-plugin = python-prev.pillow-jxl-plugin.overridePythonAttrs {
+            doCheck = false;
+          };
         })
       ];
     })
