@@ -11,6 +11,7 @@
     ./nix-gc.nix
     ./packages.nix
     ./podman.nix
+    ./ssh.nix
   ];
 
   # home-manager собирает собственный экземпляр nixpkgs, на который системный
