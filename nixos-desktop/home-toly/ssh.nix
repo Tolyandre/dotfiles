@@ -2,15 +2,17 @@
 {
   programs.ssh = {
     enable = true;
-    matchBlocks."toly.is-cool.dev" = {
-      hostname = "toly.is-cool.dev";
-      user = "toly";
-      port = 12022;
+    enableDefaultConfig = false;
+    settings."toly.is-cool.dev" = {
+      HostName = "toly.is-cool.dev";
+      User = "toly";
+      Port = 12022;
     };
   };
 
   # make ssh config a regular file owned by toly,
   # readable by OpenSSH both inside and outside the VS Code FHS environment
+  home.file.".ssh/config".force = true;
   home.activation.copySshConfig = config.lib.dag.entryAfter [ "linkGeneration" ] ''
     run install -m 600 "$HOME/.ssh/config" "$HOME/.ssh/config.hm-tmp"
     run mv -f "$HOME/.ssh/config.hm-tmp" "$HOME/.ssh/config"
