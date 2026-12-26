@@ -73,6 +73,10 @@ trap 'rm -f "$lock"' EXIT
 
 fifo="$runtime/cmd.fifo"
 [ -p "$fifo" ] || mkfifo --mode=600 "$fifo"
+# The FIFO is created after the chown above, so without this it stays
+# root:root 0600 and the agent's `printf ... > cmd.fifo` fails with
+# "Permission denied" (2026-12-27 bug). owner is only set for root runs.
+[ -z "${owner:-}" ] || chown "$owner" "$fifo"
 : > "$runtime/out.log"
 
 echo "bridge ready (root)"
