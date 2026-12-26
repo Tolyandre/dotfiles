@@ -40,6 +40,7 @@
     ./pipewire.nix
     ./podman.nix
     ./postgresql.nix
+    ./router-syslog.nix
     ./shell.nix
     ./vm.nix
     ./vm-backup.nix
