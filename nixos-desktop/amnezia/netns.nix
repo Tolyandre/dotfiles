@@ -112,9 +112,10 @@
       fi
       ip netns exec awg ip link set awg-peer up
       # Default route to the host; the LAN route keeps the host's resolver and
-      # local services reachable from inside the namespace.
+      # local services reachable from inside the namespace. LAN addressing is
+      # documented in mikrotik/README.md.
       ip netns exec awg ip route replace default via 10.200.0.1
-      ip netns exec awg ip route replace 192.168.88.0/24 via 10.200.0.1
+      ip netns exec awg ip route replace 192.168.89.0/24 via 10.200.0.1
       # Traffic arriving from the namespace must always use the host main
       # table. Without this rule the desktop client's full-tunnel policy rules
       # ("not fwmark 51820 table 51820" -> dev amn0) capture forwarded
@@ -226,7 +227,7 @@
       # Static IPv4 endpoint: nothing to refresh.
       [[ $host =~ ^[0-9.]+$ ]] && exit 0
 
-      new=$(dig +short @192.168.88.1 "$host" | grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$' | head -n1)
+      new=$(dig +short @192.168.89.1 "$host" | grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$' | head -n1)
       [ -n "$new" ] || exit 0
 
       # `awg show` separates key and endpoint with a TAB; normalize blanks

@@ -22,7 +22,8 @@ in
       }
 
       http://,
-      https://toly.is-cool.dev
+      https://toly.is-cool.dev,
+      https://hmd0b5n6smr.sn.mynetname.net
       {
         handle /guacamole* {
           reverse_proxy http://localhost:${toString config.services.tomcat.port}
@@ -58,7 +59,6 @@ in
       }
 
       https://immich.localhost,
-      https://661606e8c73b.sn.mynetname.net,
       https://immich.toly.is-cool.dev
       {
         reverse_proxy ${config.services.immich.host}:${toString config.services.immich.port}

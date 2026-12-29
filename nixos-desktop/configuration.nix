@@ -124,6 +124,10 @@
       PermitRootLogin = "no";
     };
   };
+  # SSH host key of the home router, pinned system-wide: a changed key is an
+  # error instead of a prompt. Fingerprint and key are in mikrotik/README.md.
+  programs.ssh.knownHosts."192.168.89.1".publicKey =
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFi21kAbRav5miJzuAhHTgoKvcOd+CyI5N09j4GFbSPV";
   services.fail2ban.enable = true;
 
   services.happ.enable = true;

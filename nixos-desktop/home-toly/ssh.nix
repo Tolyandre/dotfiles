@@ -3,6 +3,15 @@
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
+    # Home router (RouterOS), key-only: once a key is assigned, RouterOS
+    # refuses SSH passwords. Host key pinned system-wide, see configuration.nix.
+    settings."router" = {
+      HostName = "192.168.89.1";
+      User = "admin";
+      IdentityFile = "~/.ssh/id_ed25519";
+      IdentitiesOnly = "yes";
+      PreferredAuthentications = "publickey";
+    };
     settings."toly.is-cool.dev" = {
       HostName = "toly.is-cool.dev";
       User = "toly";
