@@ -459,6 +459,14 @@
     ];
   };
 
+  # Nix removes /nix/var/nix/builds/nix-* itself when a build finishes, but Nix
+  # 2.35.6 has also skipped that cleanup for builds cut off mid-run, and on
+  # tmpfs a leaked directory is RAM held until reboot (a 9.8G leftover once
+  # starved a later build into ENOSPC). Let tmpfiles remove entries untouched
+  # for a day. A build that writes nothing for over a day would lose files, so
+  # raise the age before running multi-day builds.
+  systemd.tmpfiles.rules = [ "d /nix/var/nix/builds - - - 1d -" ];
+
   fileSystems."/mnt/seagate" = {
     device = "/dev/disk/by-label/seagate";
     fsType = "ext4";
