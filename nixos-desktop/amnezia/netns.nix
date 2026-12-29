@@ -100,7 +100,15 @@
       if ! ip netns list | cut -d' ' -f1 | grep -qx awg; then
         ip netns add awg
       fi
-      if ! ip link show awg-host >/dev/null 2>&1; then
+      # The check has to look into the namespace, not just at awg-host: a
+      # process still running in the previous incarnation of the namespace (a
+      # Telegram started with run-with-vpn, say) keeps that namespace alive
+      # after `ip netns del`, so awg-peer stays over there while awg-host
+      # survives here. The service then fails with "Device awg-peer does not
+      # exist" (2026-12-29). Such an end is unreachable: drop it, make a new
+      # pair. Processes left in the old namespace have to be restarted.
+      if ! ip netns exec awg ip link show awg-peer >/dev/null 2>&1; then
+        ip link del awg-host 2>/dev/null || true
         ip link add awg-host type veth peer name awg-peer
         ip link set awg-peer netns awg
         ip address add 10.200.0.1/24 dev awg-host
@@ -132,6 +140,9 @@
 
     preStop = ''
       ip rule del iif awg-host lookup main priority 100 2>/dev/null || true
+      # Drop the host end as well: as long as something still runs in the old
+      # namespace it would otherwise survive the namespace deletion.
+      ip link del awg-host 2>/dev/null || true
       ip netns del awg || true
     '';
   };
