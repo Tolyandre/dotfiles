@@ -1,10 +1,11 @@
-# Receives the MikroTik router's log (192.168.88.1) over syslog/UDP.
+# Receives the MikroTik router's log (192.168.89.1, the hAP ax3) over syslog/UDP.
 #
-# The router (hAP lite, 32 MB RAM) keeps its log in memory only and resets itself
-# when it locks up, so whatever it wrote right before a lockup is lost unless the
-# lines leave the box. Router side (/system logging):
-#   action add name=to-desktop target=remote remote=192.168.88.2 remote-port=514
-#   add topics=info action=to-desktop   (same for error, warning, critical)
+# The router keeps its log in memory only, so whatever it wrote right before a
+# reboot or a lockup is lost unless the lines leave the box. Router side
+# (/system logging, see mikrotik/migrations/):
+#   action add name=desktop target=remote remote=192.168.89.2 remote-port=514 \
+#     src-address=192.168.89.1
+#   add topics=info action=desktop   (same for error, warning, critical)
 {
   ...
 }:
@@ -16,8 +17,8 @@
       input(type="imudp" port="514" ruleset="mikrotik")
 
       template(name="mikrotikLine" type="string" string="%timegenerated:::date-rfc3339% %fromhost-ip% %syslogtag%%msg:::sp-if-no-1st-sp%%msg:::drop-last-lf%\n")
-      # One file per day, named by the receive time: the router's clock is wrong
-      # until MikroTik Cloud corrects it after each boot.
+      # One file per day, named by the receive time, so the names do not
+      # depend on the router's clock.
       template(name="mikrotikFile" type="list") {
         constant(value="/var/log/mikrotik/router-")
         property(name="timegenerated" dateformat="year" securepath="replace")
@@ -31,7 +32,7 @@
       # The queue decouples the UDP input from disk writes, so a slow disk makes
       # rsyslogd buffer instead of dropping datagrams.
       ruleset(name="mikrotik" queue.type="FixedArray" queue.size="20000") {
-        if $fromhost-ip != '192.168.88.1' then stop
+        if $fromhost-ip != '192.168.89.1' then stop
         action(
             type="omfile"
             dynaFile="mikrotikFile"

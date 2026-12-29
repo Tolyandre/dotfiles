@@ -195,9 +195,8 @@ add action=accept chain=forward comment="PC: http, https, ssh (after dst-nat)" d
 #       router's DDNS name, dropped
 #     - nixos-desktop/home-toly/ssh.nix: "router" alias, key-only;
 #       configuration.nix: router host key pinned in programs.ssh.knownHosts
-#     Still open: nixos-desktop/router-syslog.nix (branch router-syslog) has
-#     to accept the log from 192.168.89.1 instead of 192.168.88.1. Until then
-#     rsyslogd drops everything the new router sends.
+#     - nixos-desktop/router-syslog.nix (integrated from branch
+#       router-syslog) accepts the log from 192.168.89.1
 #     Snapshot after the rebuild:
 #       snippets/mikrotik-export.sh router
 #     (before it: snippets/mikrotik-export.sh admin@192.168.89.1)
