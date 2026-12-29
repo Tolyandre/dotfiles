@@ -227,6 +227,7 @@
       sops
       traceroute
       vlc
+      winbox
       wineWow64Packages.stable
     ]
     ++ [
