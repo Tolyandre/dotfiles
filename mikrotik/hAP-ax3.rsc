@@ -59,6 +59,11 @@ set allow-remote-requests=yes servers=\
 /ip dns static
 add address=192.168.89.1 comment=defconf name=router.lan type=A
 add address=192.168.89.2 comment=desktop name=desktop.lan type=A
+add address=192.168.89.2 comment="PC: LAN clients connect directly" regexp=\
+    "^(.*\\.)\?toly\\.is-cool\\.dev\$" type=A
+add address=2a00:4580:100:7e84:6abc:9075:9ba4:83c7 comment=\
+    "PC: LAN clients connect directly" regexp=\
+    "^(.*\\.)\?toly\\.is-cool\\.dev\$" type=AAAA
 /ip firewall filter
 add action=accept chain=input comment=\
     "defconf: accept established,related,untracked" connection-state=\

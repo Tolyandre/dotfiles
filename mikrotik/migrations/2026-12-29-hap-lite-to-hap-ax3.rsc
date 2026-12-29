@@ -201,3 +201,14 @@ add action=accept chain=forward comment="PC: http, https, ssh (after dst-nat)" d
 #     Snapshot after the rebuild:
 #       snippets/mikrotik-export.sh router
 #     (before it: snippets/mikrotik-export.sh admin@192.168.89.1)
+
+# B7. Split-horizon DNS (2026-12-29), so that LAN clients connect to the PC
+#     directly and the PC sees their real addresses: over hairpin NAT every
+#     LAN client shows up as 192.168.89.1. One regular expression covers
+#     toly.is-cool.dev and every subdomain, as A and as AAAA; without the
+#     AAAA entry IPv6-preferring clients would still take the hairpin path.
+#     match-subdomain does not exist on 7.20. The router's own DDNS name is
+#     deliberately left alone. Clients with their own DNS settings (Private
+#     DNS, DoH) still go through hairpin, which keeps working.
+/ip dns static add regexp="^(.*\\.)?toly\\.is-cool\\.dev\$" address=192.168.89.2 comment="PC: LAN clients connect directly"
+/ip dns static add regexp="^(.*\\.)?toly\\.is-cool\\.dev\$" type=AAAA address=2a00:4580:100:7e84:6abc:9075:9ba4:83c7 comment="PC: LAN clients connect directly"

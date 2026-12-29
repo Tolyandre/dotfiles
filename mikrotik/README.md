@@ -127,6 +127,16 @@ Two modules depend on the LAN address and change together with it:
 `nixos-desktop/amnezia/netns.nix` (LAN route, router as resolver) and
 `nixos-desktop/router-syslog.nix` (accepts the router log from one address).
 
+## Names on the LAN
+
+LAN clients that use the router as their resolver get the PC's own LAN
+addresses for `toly.is-cool.dev` and every subdomain: two `/ip dns static`
+entries, one regular expression for A and one for AAAA. They connect to the
+PC directly, so its logs show their real addresses. Everyone else gets the
+public address and goes through the router ("hairpin"), in which case the PC
+sees the router's address as the client. The router's own DDNS name is not
+overridden and still leads to the router.
+
 ## Left behind on the hAP lite
 
 Deliberately not migrated, see the archive for the exact entries:
@@ -140,6 +150,7 @@ Deliberately not migrated, see the archive for the exact entries:
   32 MB of RAM, not needed with 1 GB.
 - Bridge port costs and `port-cost-mode=short`: RouterOS 6 defaults carried
   over; the new router keeps the RouterOS 7 defaults.
-- Disabled DNS overrides for `toly.is-cool.dev`: hairpin NAT does that job.
+- The disabled DNS overrides for `toly.is-cool.dev`: replaced by live
+  split-horizon entries, see "Names on the LAN".
 - `/ip cloud advanced use-local-address=yes`: with a public address on the
   PPPoE interface it publishes the same address as the default setting.
