@@ -10,6 +10,7 @@ This repository is a NixOS + home-manager flake for the single host `nixos-deskt
 - `nixos-desktop/home-toly/` contains the home-manager profile for user `toly`; `default.nix` aggregates the per-topic files.
 - `nixos-desktop/caddy/`, `dotnet/`, and `happ/` group related service or tool configuration.
 - `snippets/` contains standalone scripts.
+- `mikrotik/` holds the RouterOS configuration of the home router as secret-free `/export` snapshots (refresh with `snippets/mikrotik-export.sh`), the archived export of the replaced router, and migration scripts. It is reference material, not part of the build; router secrets never go here (see `mikrotik/README.md`).
 - `obsolete/` is retained for reference only; do not extend it.
 
 ## Build, Test, and Development Commands

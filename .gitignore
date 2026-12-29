@@ -2,3 +2,6 @@
 result
 .direnv
 .zcode
+# Router backups and exports containing secrets never belong in git (mikrotik/README.md)
+mikrotik/*.backup
+mikrotik/*sensitive*

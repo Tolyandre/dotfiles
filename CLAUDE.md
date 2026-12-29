@@ -42,6 +42,7 @@ There's no test suite — "correctness" means the flake evaluates and `nixos-reb
 - A number of self-hosted services each have their own `<name>.nix` module (`elo-web-service`, `guacamole`, `navidrome`, `ocis`, `open-webui` + Ollama, `immich`, plus support modules like `postgresql.nix` and `backup.nix`/rsnapshot) and are reverse-proxied through Caddy (`nixos-desktop/caddy/caddy.nix`) under the `toly.is-cool.dev` domain and a couple of dedicated subdomains.
 - `obsolete/` is the previous provisioning approach (chezmoi dotfiles + Ansible playbooks), kept only for reference — the live system is fully flake-driven now; don't extend it.
 - `snippets/` holds standalone `nix-shell` shebang scripts run directly, not part of the system build.
+- `mikrotik/` holds the home router's RouterOS configuration as secret-free `/export` snapshots (refresh with `snippets/mikrotik-export.sh`), the archived export of the replaced router, and migration scripts — reference and runbook material, not part of the build. Router secrets never go there (see `mikrotik/README.md`).
 - `result` (the build-output symlink) and `.direnv` are gitignored; `flake.lock` is tracked and updated by the commands above.
 
 ## Notes
