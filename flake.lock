@@ -35,11 +35,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798310541,
-        "narHash": "sha256-Ia+d/lXx9rRIxKWMMAz7JoPM7JCthfBYe0JvySWu47s=",
+        "lastModified": 1798725797,
+        "narHash": "sha256-b4oC65+PS/xRzkJ7YdedyyXnxJhndY6ME0UeplinMiw=",
         "owner": "tolyandre",
         "repo": "elo",
-        "rev": "69f3067d11f9893365f67eb164d97e087b7a5d90",
+        "rev": "d2111f730c9d2ed812f541dbaa6d89dc122f95fa",
         "type": "github"
       },
       "original": {
@@ -54,11 +54,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1798131627,
-        "narHash": "sha256-cFf4WEQblEpDMyxcD/jNQd9AaeW9EMSdNAZ3X6ZTKFc=",
+        "lastModified": 1798725797,
+        "narHash": "sha256-b4oC65+PS/xRzkJ7YdedyyXnxJhndY6ME0UeplinMiw=",
         "owner": "tolyandre",
         "repo": "elo",
-        "rev": "4f6be9e79dbf5d20d0a4af59cf6f972ef6b5b5c8",
+        "rev": "d2111f730c9d2ed812f541dbaa6d89dc122f95fa",
         "type": "github"
       },
       "original": {
